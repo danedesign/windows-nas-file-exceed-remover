@@ -1,0 +1,10 @@
+Windows Registry Editor Version 5.00
+
+; Fix Windows WebDAV/WebClient error 0x800700DF:
+; "The file size exceeds the limit allowed and cannot be saved."
+;
+; Run as administrator, then restart Windows or restart the WebClient service.
+; Maximum DWORD value: 0xffffffff = 4,294,967,295 bytes, about 4 GB.
+
+[HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\WebClient\Parameters]
+"FileSizeLimitInBytes"=dword:ffffffff
